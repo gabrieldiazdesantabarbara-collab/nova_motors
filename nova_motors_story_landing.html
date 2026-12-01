@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="NOVA MOTORS — descubre una nueva forma de vivir la conducción. Vehículos exclusivos, diseño y tecnología.">
+  <title>NOVA MOTORS | The Next Level</title>
+  <style>
+    :root{
+      --bg:#080a0f;--panel:#11151d;--text:#f4f6f8;--muted:#aab1bd;
+      --red:#d51f32;--red2:#ff4050;--line:rgba(255,255,255,.13);
+      --silver:#c8ced8;--max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .topline{height:3px;background:linear-gradient(90deg,transparent,var(--red),#f4f6f8,transparent)}
+    header{position:absolute;z-index:5;top:0;left:0;width:100%;border-bottom:1px solid rgba(255,255,255,.12)}
+    .nav{max-width:var(--max);margin:auto;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.16em}
+    .mark{width:37px;height:37px;border:1px solid rgba(255,255,255,.75);transform:rotate(45deg);display:grid;place-items:center}
+    .mark span{transform:rotate(-45deg);font-size:13px;color:white}
+    .brand small{display:block;color:#aab1bd;font-size:9px;letter-spacing:.34em;margin-top:4px}
+    .navlinks{display:flex;align-items:center;gap:27px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#d4d8df}
+    .navlinks a{transition:color .2s}.navlinks a:hover{color:var(--red2)}
+    .navcta{border:1px solid rgba(255,255,255,.55);padding:11px 16px}
+    .hero{min-height:790px;height:100svh;max-height:980px;position:relative;display:flex;align-items:flex-end;overflow:hidden;
+      background:linear-gradient(90deg,rgba(5,7,11,.96) 0%,rgba(5,7,11,.77) 38%,rgba(5,7,11,.15) 78%),
+      linear-gradient(0deg,#080a0f 0%,transparent 35%),
+      url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90') center 54%/cover no-repeat;}
+    .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 58%,rgba(213,31,50,.12));pointer-events:none}
+    .hero-inner{position:relative;z-index:1;max-width:var(--max);width:100%;margin:0 auto;padding:150px 26px 105px}
+    .eyebrow{display:flex;align-items:center;gap:12px;color:#e2e5eb;font-size:10px;letter-spacing:.34em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:34px;height:1px;background:var(--red2)}
+    h1{font-size:clamp(54px,9vw,112px);line-height:.91;letter-spacing:-.065em;margin:26px 0 22px;max-width:720px}
+    h1 em{font-style:normal;color:var(--silver);font-weight:300}
+    .hero-copy{max-width:460px;color:#c2c7d0;font-size:15px;line-height:1.8}
+    .actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:34px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:16px 21px;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;transition:.25s;border:1px solid transparent;cursor:pointer}
+    .btn-primary{background:var(--red);color:white}.btn-primary:hover{background:var(--red2);transform:translateY(-3px);box-shadow:0 12px 35px rgba(213,31,50,.25)}
+    .btn-outline{border-color:rgba(255,255,255,.45);color:white}.btn-outline:hover{background:white;color:#080a0f}
+    .arrow{font-size:17px}
+    .hero-meta{position:absolute;right:26px;bottom:110px;z-index:1;color:#d6d9df;font-size:9px;letter-spacing:.22em;writing-mode:vertical-rl}
+    .scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:2;color:#8f97a4;font-size:9px;letter-spacing:.28em;text-transform:uppercase}
+    section{padding:105px 26px}
+    .wrap{max-width:var(--max);margin:auto}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}
+    .kicker{color:var(--red2);font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+    h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.045em;line-height:1.02;margin:13px 0 0}
+    .section-intro{max-width:390px;color:var(--muted);font-size:14px;line-height:1.8}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+    .feature{background:var(--bg);padding:30px;min-height:190px;transition:background .25s}
+    .feature:hover{background:#121721}
+    .feature-num{color:var(--red2);font-size:11px;letter-spacing:.2em}
+    .feature h3{font-size:20px;margin:27px 0 10px;letter-spacing:-.02em}
+    .feature p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
+    .showcase{background:#0d1118}
+    .showcase-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+    .showcase-image{min-height:420px;position:relative;overflow:hidden;background:#171c25}
+    .showcase-image img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .7s}
+    .showcase-image:hover img{transform:scale(1.045)}
+    .showcase-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent 60%);display:flex;align-items:end;padding:30px}
+    .showcase-overlay span{font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+    .showcase-side{display:flex;flex-direction:column;justify-content:space-between;padding:34px;background:linear-gradient(145deg,#191f29,#0d1118);border:1px solid var(--line)}
+    .showcase-side .big{font-size:clamp(38px,5vw,62px);font-weight:800;letter-spacing:-.06em;line-height:.98}
+    .showcase-side p{color:var(--muted);font-size:14px;line-height:1.8}
+    .line{height:1px;background:var(--line);margin:20px 0}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service{border-top:1px solid var(--line);padding:25px 0}
+    .service h3{font-size:17px;margin:0 0 9px}.service p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+    .final-cta{padding:90px 26px;background:linear-gradient(110deg,rgba(8,10,15,.96),rgba(8,10,15,.78)),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=85') center/cover}
+    .final-inner{max-width:var(--max);margin:auto;display:flex;justify-content:space-between;align-items:center;gap:35px}
+    .final-inner h2{max-width:650px}
+    footer{border-top:1px solid var(--line);padding:28px 26px;color:#858d9a;font-size:10px;letter-spacing:.13em}
+    .footer-inner{max-width:var(--max);margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .footer-brand{color:white;font-weight:800;letter-spacing:.2em}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:760px){
+      .nav{padding:17px 19px}.navlinks a:not(.navcta){display:none}.navlinks{gap:0}
+      .hero{min-height:760px;background-position:58% center;background-image:linear-gradient(90deg,rgba(5,7,11,.9),rgba(5,7,11,.28)),linear-gradient(0deg,#080a0f 0%,transparent 48%),url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85')}
+      .hero-inner{padding:130px 22px 115px}.hero-meta{display:none}
+      section{padding:75px 22px}.section-head{display:block}.section-intro{margin-top:20px}
+      .features,.services{grid-template-columns:1fr}.feature{min-height:unset;padding:25px}
+      .showcase-grid{grid-template-columns:1fr}.showcase-image{min-height:300px}.showcase-side{min-height:290px}
+      .final-inner{display:block}.final-inner .btn{margin-top:25px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none}*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#inicio" aria-label="NOVA MOTORS inicio">
+        <span class="mark"><span>NM</span></span>
+        <span>NOVA MOTORS<small>THE NEXT LEVEL</small></span>
+      </a>
+      <div class="navlinks">
+        <a href="#filosofia">Filosofía</a><a href="#experiencia">Experiencia</a><a href="#servicios">Servicios</a>
+        <a class="navcta" href="https://gabrieldiazdesantabarbara-collab.github.io/nova_motors/" target="_blank" rel="noopener">Ver catálogo ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-inner">
+        <div class="eyebrow">Conduce algo extraordinario</div>
+        <h1>THE ART<br><em>OF DRIVING.</em></h1>
+        <p class="hero-copy">No es solo conducir. Es sentir cada momento. Descubre una selección de vehículos donde el diseño, la tecnología y las prestaciones se encuentran.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://gabrieldiazdesantabarbara-collab.github.io/nova_motors/" target="_blank" rel="noopener">Descubre más <span class="arrow">↗</span></a>
+          <a class="btn btn-outline" href="#experiencia">Explora NOVA <span class="arrow">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-meta">NOVA MOTORS · EST. FOR THE DRIVE</div>
+      <div class="scroll">Desliza para descubrir</div>
+    </section>
+
+    <section id="filosofia">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">01 / Nuestra filosofía</div><h2>Más que un coche.<br>Una forma de sentir.</h2></div>
+          <p class="section-intro">En NOVA MOTORS reunimos vehículos que destacan por su carácter, su diseño y la emoción que transmiten. Cada detalle importa.</p>
+        </div>
+        <div class="features reveal">
+          <article class="feature"><span class="feature-num">01 — DISEÑO</span><h3>Presencia única</h3><p>Líneas, proporciones y acabados que convierten cada vehículo en algo especial.</p></article>
+          <article class="feature"><span class="feature-num">02 — INNOVACIÓN</span><h3>Tecnología avanzada</h3><p>Soluciones pensadas para ofrecer una experiencia de conducción actual y conectada.</p></article>
+          <article class="feature"><span class="feature-num">03 — EMOCIÓN</span><h3>Carácter en cada viaje</h3><p>Una selección para quienes buscan disfrutar de cada kilómetro.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase" id="experiencia">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">02 / La experiencia NOVA</div><h2>Encuentra el coche<br>que te define.</h2></div>
+          <p class="section-intro">Deportivos, berlinas de lujo y SUV premium: descubre distintas formas de vivir la carretera.</p>
+        </div>
+        <div class="showcase-grid reveal">
+          <div class="showcase-image">
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=85" alt="Automóvil deportivo de alta gama">
+            <div class="showcase-overlay"><span>Diseño · Potencia · Exclusividad</span></div>
+          </div>
+          <div class="showcase-side">
+            <div><div class="kicker">Tu próximo destino</div><div class="big">DRIVE<br>THE<br>FUTURE.</div></div>
+            <div><div class="line"></div><p>Explora nuestro catálogo y descubre vehículos seleccionados para quienes no se conforman con lo habitual.</p>
+              <a class="btn btn-primary" href="https://gabrieldiazdesantabarbara-collab.github.io/nova_motors/" target="_blank" rel="noopener">Ver vehículos <span class="arrow">↗</span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">03 / A tu lado</div><h2>Todo empieza<br>con una elección.</h2></div>
+          <p class="section-intro">Te acompañamos para que encontrar tu próximo vehículo sea una experiencia sencilla y personal.</p>
+        </div>
+        <div class="services reveal">
+          <article class="service"><div class="kicker">01</div><h3>Vehículos exclusivos</h3><p>Una selección de coches nuevos y de ocasión.</p></article>
+          <article class="service"><div class="kicker">02</div><h3>Asesoramiento personal</h3><p>Atención adaptada a tus preferencias y necesidades.</p></article>
+          <article class="service"><div class="kicker">03</div><h3>Opciones de financiación</h3><p>Alternativas para ayudarte a valorar tu próxima elección.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="final-inner reveal">
+        <div><div class="kicker">NOVA MOTORS / THE NEXT LEVEL</div><h2>Tu próxima historia<br>empieza aquí.</h2></div>
+        <a class="btn btn-primary" href="https://gabrieldiazdesantabarbara-collab.github.io/nova_motors/" target="_blank" rel="noopener">Descubre el catálogo <span class="arrow">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner"><span class="footer-brand">NOVA MOTORS</span><span>THE ART OF DRIVING.</span><span>© <span id="year"></span> NOVA MOTORS · PROYECTO EDUCATIVO</span></div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+      });
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
